@@ -1,0 +1,66 @@
+---
+# 1. PersistentVolumeClaim (PVC) - เปลี่ยนชื่อเพื่อบังคับสร้าง Disk ใหม่เอี่ยม
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-qvision-pvc-v3
+  namespace: ecommerce-dev
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+# 2. PostgreSQL Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-q-vision-deployment
+  labels:
+    app: postgres
+  namespace: ecommerce-dev
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:15
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          value: qvision
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_PASSWORD
+          value: password
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: postgres-qvision-storage
+      volumes:
+      - name: postgres-qvision-storage
+        persistentVolumeClaim:
+          claimName: postgres-qvision-pvc-v3 # ต้องตรงกับชื่อด้านบน
+---
+# 3. PostgreSQL Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-qvision-service
+  namespace: ecommerce-dev
+spec:
+  selector:
+    app: postgres
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+  type: ClusterIP

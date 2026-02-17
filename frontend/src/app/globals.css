@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+/* ถ้า Tremor ยังดูไม่สวย ให้ลองเพิ่มบรรทัดนี้เพื่อดึง CSS ของ Library มาโดยตรง */
+@source "../../node_modules/@tremor"; 
+
+@theme {
+  /* ถ้าต้องการปรับแต่งสีเพิ่มเติมในอนาคต สามารถทำได้ที่นี่ */
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
