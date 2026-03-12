@@ -1,0 +1,65 @@
+ข่วยทำ Slide present เกี่ยวกับ Ai Automation Genarate Robot Framwork Code ขอ slide templaet แบบโมเดอร์นสมัยใหม่ โดยที่ ผมมี หัวขอให้ คุณสามารถ เพิ่มเติม ในสิ่งที่ควรนำเสนอ ได้เลยครับ
+
+
+Slide 1: Problem & Solution Overview
+หัวข้อ: Modernizing QA Workflow with AI-Driven Automation
+ตัวอย่างเนื้อหา:
+        Current Challenge: การเขียน Automation Script ด้วยมือใช้เวลานาน, มีความล่าช้าในการ Update Test Suite ตาม Sprint และรายงานผลกระจัดกระจาย
+
+        The Solution: สร้าง "End-to-End Autonomous Testing Pipeline" โดยใช้ n8n เป็นตัวกลางเชื่อมต่อ AI (Gemini) เข้ากับระบบ CI/CD เดิม   
+----
+Slide 2: System Architecture Diagram
+graph LR
+    subgraph "Input Layer"
+    A[QA Engineer] -->|Update Excel| B(OneDrive)
+    B -->|Trigger Webhook| C{Power Automate}
+    end
+
+    subgraph "Logic Layer (n8n Orchestrator)"
+    C --> D[n8n Webhook]
+    D --> E[AI Agent: Gemini]
+    E -- "Gen Robot Script" --> F[GitHub Node]
+    end
+
+    subgraph "Execution Layer"
+    F -->|Push Code| G[GitHub Repo]
+    G -->|Webhook| H[Jenkins]
+    H -->|Run Robot Framework| I[Test Results JSON]
+    end
+
+    subgraph "Reporting Layer"
+    I --> J[n8n Update Node]
+    J --> K[Q-Version Web Dashboard]
+    end
+
+    style D fill:#f96,stroke:#333,stroke-width:2px
+    style E fill:#4285F4,stroke:#fff,color:#fff
+    style K fill:#00C853,stroke:#333,color:#fff
+----
+Slide 3: Technology Stack
+    - Microsoft OneDrive
+    - Microsoft Power Automate
+    - n8n Workflow Orchestrator
+    - Google Gemini AI Agent
+    - GitHub Source Control
+    - GitHub CI/CD Pipeline
+    - Q-Version Web Dashboard
+        - frontend
+        - next.js
+            - TypeScript
+        - backend
+            - Node.js
+            - TypeScript
+            - Express
+            - postgreSQL
+
+---
+Slide 4: Business Benefits
+ตัวอย่างเนื้อหา:
+    ลดเวลาการเขียน Script จาก 1-2 วัน เหลือเพียงไม่กี่นาที
+    Standard Coding
+    ลด Human Error ในการเขียน Code และการจัดการ Data
+    ทีมบริหารเห็น "Test Coverage" และ "Success Rate" ได้ทันทีผ่าน Dashboard ของเราเอง
+
+---
+Slide 4: Mini Demo
